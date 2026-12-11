@@ -32,8 +32,8 @@ export function MapScreen() {
       title="Hospital Map"
       subtitle={`${FLOORS[activeFloor].name} · tap a room for directions`}
     >
-      <div className="flex h-full min-h-0 flex-col gap-4">
-        <div className="flex items-center justify-between gap-4">
+      <div className="flex h-full min-h-0 flex-col gap-3 lg:gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <FloorTabs
             active={activeFloor}
             onChange={(floor) => dispatch({ type: 'setFloor', floor })}

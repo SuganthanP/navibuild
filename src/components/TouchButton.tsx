@@ -13,9 +13,9 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  md: 'min-h-touch px-7 text-k-base rounded-tile',
-  lg: 'min-h-28 px-10 text-k-lg rounded-card',
-  hero: 'min-h-56 px-12 text-k-xl rounded-card',
+  md: 'min-h-touch px-4 lg:px-7 text-k-base rounded-tile',
+  lg: 'min-h-20 lg:min-h-28 px-6 lg:px-10 text-k-lg rounded-card',
+  hero: 'min-h-40 lg:min-h-56 px-8 lg:px-12 text-k-xl rounded-card',
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -42,7 +42,7 @@ export function TouchButton({
     <button
       type="button"
       className={[
-        'inline-flex items-center justify-center gap-4 font-semibold',
+        'inline-flex items-center justify-center gap-2 font-semibold lg:gap-4',
         'transition-[background-color,box-shadow,transform] duration-100',
         'active:scale-[0.985] disabled:opacity-40 disabled:active:scale-100',
         VARIANTS[variant],

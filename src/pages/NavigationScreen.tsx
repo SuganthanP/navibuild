@@ -92,15 +92,22 @@ export function NavigationScreen() {
         .filter(Boolean)
         .join('  ·  ')}
       footer={
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center justify-between gap-3 lg:gap-6">
           <TouchButton
             variant="quiet"
-            icon={<Navigation size={26} aria-hidden />}
+            className="min-w-0"
+            icon={<Navigation size={22} aria-hidden className="shrink-0" />}
             onClick={() => setPickingStart(true)}
           >
-            Starting from {startLabel(startNodeId)}
+            <span className="truncate">
+              <span className="hidden sm:inline">Starting from </span>
+              {startLabel(startNodeId)}
+            </span>
           </TouchButton>
-          <div className="flex flex-1 flex-col items-end gap-1">
+          {/* Hidden below lg: at tablet width this sentence wrapped to one
+              word per line and pushed the controls apart. The same fact is
+              already on the floor tabs, which dot every floor on the route. */}
+          <div className="hidden flex-1 flex-col items-end gap-1 lg:flex">
             <p className="text-k-xs text-navy-500">
               {route.crossFloor
                 ? 'This route uses the staircase between floors.'
@@ -119,9 +126,9 @@ export function NavigationScreen() {
         </div>
       }
     >
-      <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_380px] gap-8">
-        <div className="flex min-h-0 flex-col gap-4">
-          <div className="flex items-center justify-between gap-4">
+      <div className="grid h-full min-h-0 grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,32%)] lg:grid-rows-1 lg:gap-8">
+        <div className="flex min-h-0 flex-col gap-3 lg:gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <FloorTabs
               active={activeFloor}
               onChange={(floor) => dispatch({ type: 'setFloor', floor })}

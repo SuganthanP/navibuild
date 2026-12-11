@@ -18,14 +18,14 @@ export function ViewToggle({
     { id: 'plan', label: 'Plan', icon: <Map size={24} aria-hidden /> },
   ];
   return (
-    <div className="inline-flex gap-2 rounded-tile bg-sky-100 p-2">
+    <div className="inline-flex gap-1 rounded-tile bg-sky-100 p-1.5 lg:gap-2 lg:p-2">
       {options.map((option) => (
         <button
           key={option.id}
           type="button"
           aria-pressed={view === option.id}
           onClick={() => onChange(option.id)}
-          className={`flex min-h-16 items-center gap-2 rounded-tile px-6 text-k-base font-semibold transition-colors duration-100 ${
+          className={`flex min-h-12 items-center gap-2 whitespace-nowrap rounded-tile px-4 text-k-base font-semibold lg:min-h-16 lg:px-6 transition-colors duration-100 ${
             view === option.id
               ? 'bg-white text-navy-900 shadow-card'
               : 'text-navy-500 active:bg-sky-200'

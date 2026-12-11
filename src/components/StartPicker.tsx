@@ -36,8 +36,8 @@ export function StartPicker({
     options.filter((option) => option.floor === floor && option.kind !== 'entrance');
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy-900/60 p-10">
-      <div className="max-h-full w-full max-w-4xl overflow-y-auto rounded-card bg-white p-9 shadow-lift">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-navy-900/60 p-4 lg:p-10">
+      <div className="max-h-full w-full max-w-4xl overflow-y-auto rounded-card bg-white p-5 shadow-lift lg:p-9">
         <div className="mb-7 flex items-start justify-between gap-6">
           <div>
             <h2 className="text-k-xl font-bold text-navy-900">Where are you now?</h2>
@@ -82,7 +82,7 @@ export function StartPicker({
               <h3 className="mb-3 text-k-xs font-bold tracking-widest text-navy-500 uppercase">
                 {floor.name}
               </h3>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
                 {items.map((option) => {
                   const selected = option.nodeId === current;
                   return (

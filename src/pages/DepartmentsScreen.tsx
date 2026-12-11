@@ -44,7 +44,7 @@ export function DepartmentsScreen() {
       }
     >
       <div className="flex h-full min-h-0 flex-col gap-5">
-        <div className="flex items-center gap-4 rounded-card bg-white px-7 py-3 shadow-card ring-1 ring-navy-100">
+        <div className="flex items-center gap-3 rounded-card bg-white px-4 py-2 shadow-card ring-1 ring-navy-100 lg:gap-4 lg:px-7 lg:py-3">
           <Search size={32} className="shrink-0 text-navy-300" aria-hidden />
           <button
             type="button"
@@ -83,7 +83,7 @@ export function DepartmentsScreen() {
                   <h2 className="mb-3 text-k-xs font-bold tracking-widest text-navy-500 uppercase">
                     {floor.name}
                   </h2>
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 lg:gap-4">
                     {rooms.map((room) => (
                       <RoomTile key={room.id} room={room} onSelect={() => go(room)} />
                     ))}
@@ -97,7 +97,7 @@ export function DepartmentsScreen() {
             <h2 className="mb-3 text-k-xs font-bold tracking-widest text-navy-500 uppercase">
               Getting around
             </h2>
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 lg:gap-4">
               <FacilityTile
                 icon={<Footprints size={34} aria-hidden />}
                 label="Staircase"
@@ -120,7 +120,7 @@ export function DepartmentsScreen() {
 
       {keyboardOpen && (
         <div className="fixed inset-0 z-40 flex flex-col justify-end bg-navy-900/50">
-          <div className="rounded-t-card bg-sky-50 px-10 pt-7 pb-9 shadow-lift">
+          <div className="max-h-[80vh] overflow-y-auto rounded-t-card bg-sky-50 px-4 pt-5 pb-6 shadow-lift lg:px-10 lg:pt-7 lg:pb-9">
             <div className="mb-6 flex items-center gap-5">
               <Search size={30} className="text-navy-300" aria-hidden />
               <p className="flex-1 border-b-2 border-teal-500 pb-2 text-k-lg font-semibold text-navy-900">
@@ -149,7 +149,7 @@ function RoomTile({ room, onSelect }: { room: Room; onSelect: () => void }) {
     <button
       type="button"
       onClick={onSelect}
-      className="flex min-h-36 flex-col items-start rounded-card bg-white p-5 text-left shadow-card ring-1 ring-navy-100 transition-[background-color,transform] duration-100 active:scale-[0.99] active:bg-sky-100"
+      className="flex min-h-28 flex-col items-start rounded-card bg-white p-4 lg:min-h-36 lg:p-5 text-left shadow-card ring-1 ring-navy-100 transition-[background-color,transform] duration-100 active:scale-[0.99] active:bg-sky-100"
     >
       <DoorOpen size={30} className="text-teal-700" aria-hidden />
       <span className="mt-2 text-k-lg font-bold text-navy-900">{room.label}</span>
@@ -183,7 +183,7 @@ function FacilityTile({
     <button
       type="button"
       onClick={onSelect}
-      className="flex min-h-28 flex-col items-start rounded-card bg-sky-100 p-5 text-left ring-1 ring-navy-100 transition-[background-color,transform] duration-100 active:scale-[0.99] active:bg-sky-200"
+      className="flex min-h-24 flex-col items-start rounded-card bg-sky-100 p-4 lg:min-h-28 lg:p-5 text-left ring-1 ring-navy-100 transition-[background-color,transform] duration-100 active:scale-[0.99] active:bg-sky-200"
     >
       <span className="text-navy-700">{icon}</span>
       <span className="mt-2 text-k-base font-bold text-navy-900">{label}</span>

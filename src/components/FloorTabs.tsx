@@ -15,7 +15,7 @@ export function FloorTabs({
     <div
       role="tablist"
       aria-label="Floor"
-      className="inline-flex gap-2 rounded-tile bg-sky-100 p-2"
+      className="inline-flex gap-1 rounded-tile bg-sky-100 p-1.5 lg:gap-2 lg:p-2"
     >
       {Object.values(FLOORS).map((floor) => {
         const selected = floor.id === active;
@@ -25,7 +25,7 @@ export function FloorTabs({
             role="tab"
             aria-selected={selected}
             onClick={() => onChange(floor.id)}
-            className={`flex min-h-16 items-center gap-3 rounded-tile px-7 text-k-base font-semibold transition-colors duration-100 ${
+            className={`flex min-h-12 items-center gap-2 whitespace-nowrap rounded-tile px-4 text-k-base font-semibold lg:min-h-16 lg:gap-3 lg:px-7 transition-colors duration-100 ${
               selected ? 'bg-white text-navy-900 shadow-card' : 'text-navy-500 active:bg-sky-200'
             }`}
           >

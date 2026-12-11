@@ -40,14 +40,22 @@
   --color-map-wall:       #0B2545;
   --color-map-route:      #10B5A8;
 
-  /* Touch-scale type. Kiosk is read standing, ~700 mm away. */
-  --text-k-xs:   0.9375rem;  /* 15px — captions only */
-  --text-k-sm:   1.125rem;   /* 18px — body minimum */
-  --text-k-base: 1.375rem;   /* 22px — default body */
-  --text-k-lg:   1.75rem;    /* 28px — card titles */
-  --text-k-xl:   2.25rem;    /* 36px — screen headings */
-  --text-k-2xl:  3rem;       /* 48px — hero */
-  --text-k-3xl:  4.25rem;    /* 68px — wordmark */
+  /*
+   * Touch-scale type, read standing at roughly 700 mm.
+   *
+   * Fluid rather than fixed: the kiosk was sized for 1280 x 800, and on a
+   * smaller tablet fixed sizes pushed the layout apart — truncated headings,
+   * a one-word-per-line footer, a map squeezed to nothing. Each size now
+   * reaches its intended value at 1280 px and shrinks below that, with a
+   * floor so nothing becomes unreadable on a small portrait screen.
+   */
+  --text-k-xs:   clamp(0.75rem,  1.17vw, 0.9375rem); /* → 15px */
+  --text-k-sm:   clamp(0.875rem, 1.41vw, 1.125rem);  /* → 18px */
+  --text-k-base: clamp(1rem,     1.72vw, 1.375rem);  /* → 22px */
+  --text-k-lg:   clamp(1.125rem, 2.19vw, 1.75rem);   /* → 28px */
+  --text-k-xl:   clamp(1.375rem, 2.81vw, 2.25rem);   /* → 36px */
+  --text-k-2xl:  clamp(1.75rem,  3.75vw, 3rem);      /* → 48px */
+  --text-k-3xl:  clamp(2.25rem,  5.31vw, 4.25rem);   /* → 68px */
 
   --radius-card: 1.5rem;
   --radius-tile: 1.25rem;
@@ -55,8 +63,12 @@
   --shadow-card: 0 2px 4px rgb(11 37 69 / 0.04), 0 12px 28px -8px rgb(11 37 69 / 0.14);
   --shadow-lift: 0 4px 8px rgb(11 37 69 / 0.06), 0 22px 48px -12px rgb(11 37 69 / 0.22);
 
-  /* Minimum touch target. Never size an interactive element below this. */
-  --spacing-touch: 5.5rem; /* 88px */
+  /*
+   * Minimum touch target. Never size an interactive element below this.
+   * Floors at 56 px, which is still comfortably above the 44 px that
+   * accessibility guidance asks for.
+   */
+  --spacing-touch: clamp(3.5rem, 6.875vw, 5.5rem); /* → 88px */
 }
 
 /* ── Kiosk hardening ─────────────────────────────────────────── */

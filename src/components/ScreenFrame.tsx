@@ -25,14 +25,14 @@ export function ScreenFrame({
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-start justify-between gap-8 border-b border-navy-100 bg-white px-10 py-5">
+      <header className="flex items-start justify-between gap-4 border-b border-navy-100 bg-white px-5 py-4 lg:gap-8 lg:px-10 lg:py-5">
         <div className="min-w-0">
           <h1 className="truncate text-k-xl font-bold text-navy-900">{title}</h1>
           {subtitle !== undefined && (
             <p className="mt-1 truncate text-k-sm text-navy-500">{subtitle}</p>
           )}
         </div>
-        <div className="flex shrink-0 gap-4">
+        <div className="flex shrink-0 gap-2 lg:gap-4">
           {showBack && (
             <TouchButton
               variant="quiet"
@@ -52,10 +52,10 @@ export function ScreenFrame({
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-hidden px-10 py-6">{children}</main>
+      <main className="min-h-0 flex-1 overflow-hidden px-5 py-4 lg:px-10 lg:py-6">{children}</main>
 
       {footer !== undefined && (
-        <footer className="border-t border-navy-100 bg-white px-10 py-4">{footer}</footer>
+        <footer className="border-t border-navy-100 bg-white px-5 py-3 lg:px-10 lg:py-4">{footer}</footer>
       )}
     </div>
   );
