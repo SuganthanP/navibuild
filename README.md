@@ -78,6 +78,13 @@ alternative is adding the origin to
 open the device chooser from a real user gesture, so this cannot happen
 automatically on load; it is a once-per-session action for staff.
 
+While the welcome screen sits untouched for six seconds, the model runs an
+attract chase: the eight blocks light in turn along the walking path. Any
+touch stops it and clears the strip, and it starts again once the screen has
+been left alone. It cycles rather than blinking all eight together because
+the firmware lights exactly one block at a time — each command clears the
+strip before painting its own twelve LEDs, and there is no all-on command.
+
 The wiring lives in `src/data/ledMap.ts` — room id to command character. The
 strip is laid along the walking path rather than in room-number order, so the
 blocks run Neuro, Eye, ENT, Emergency across the ground floor, then Cardio,

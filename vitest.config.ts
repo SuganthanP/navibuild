@@ -6,7 +6,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   test: {
-    environment: 'node',
+    environment: 'jsdom',
     // The routing report prints for a human to read; without this the runner
     // swallows it and `npm run routes` shows nothing.
     disableConsoleIntercept: true,

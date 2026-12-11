@@ -32,6 +32,13 @@ export const FLOORS: Record<FloorId, FloorMeta> = {
   1: { id: 1, name: 'First Floor', shortName: 'First', slabZ: STOREY_HEIGHT, sectionZ: 125 },
 };
 
+/**
+ * How long the welcome screen sits untouched before the model starts its
+ * attract chase. Long enough that it never starts under someone's hand,
+ * short enough to catch the next person walking past.
+ */
+export const ATTRACT_AFTER_MS = 6_000;
+
 /** Idle before the "still there?" prompt, and the prompt's own countdown. */
 export const IDLE_TIMEOUT_MS = 90_000;
 export const IDLE_COUNTDOWN_MS = 10_000;
