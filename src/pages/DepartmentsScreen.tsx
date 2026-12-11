@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { DoorOpen, Footprints, LogIn, Search, Stethoscope, X } from 'lucide-react';
+import { DoorOpen, Footprints, LifeBuoy, Search, Stethoscope, X } from 'lucide-react';
 import { ScreenFrame } from '@/components/ScreenFrame';
 import { TouchButton } from '@/components/TouchButton';
 import { OnScreenKeyboard } from '@/components/OnScreenKeyboard';
 import { useKiosk } from '@/kiosk/KioskProvider';
-import { DESTINATIONS, roomById } from '@/data/layout';
+import { DEPARTMENT_ROOMS, DESTINATIONS, roomById } from '@/data/layout';
 import { DOCTORS } from '@/data/departments';
 import { FLOORS, formatDistance } from '@/config';
 import { findRoute } from '@/services/navigationService';
@@ -32,14 +32,17 @@ export function DepartmentsScreen() {
   const go = (room: Room) =>
     dispatch({ type: 'selectDestination', roomId: room.id, floor: room.floor });
 
-  const byFloor = (floor: FloorId) => matches.filter((room) => room.floor === floor);
+  /** Clinical rooms are listed by floor; everything else sits under "Getting around". */
+  const byFloor = (floor: FloorId) =>
+    matches.filter((room) => room.floor === floor && room.kind === 'department');
+  const facilities = matches.filter((room) => room.kind !== 'department');
 
   return (
     <ScreenFrame
       title="Where do you need to go?"
       subtitle={
         query.trim() === ''
-          ? `${DESTINATIONS.length} places across two floors`
+          ? `${DEPARTMENT_ROOMS.length} departments, plus reception and the way out`
           : `${matches.length} of ${DESTINATIONS.length} match "${query.trim()}"`
       }
     >
@@ -93,28 +96,39 @@ export function DepartmentsScreen() {
             })
           )}
 
-          <section>
-            <h2 className="mb-3 text-k-xs font-bold tracking-widest text-navy-500 uppercase">
-              Getting around
-            </h2>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 lg:gap-4">
-              <FacilityTile
-                icon={<Footprints size={34} aria-hidden />}
-                label="Staircase"
-                detail="Ground to first floor"
-                onSelect={() => {
-                  const stair = roomById('r_g_06');
-                  if (stair) dispatch({ type: 'selectDestination', roomId: stair.id, floor: 0 });
-                }}
-              />
-              <FacilityTile
-                icon={<LogIn size={34} aria-hidden />}
-                label="Main Entrance"
-                detail="Ground floor, south side"
-                onSelect={() => dispatch({ type: 'browseFloor', floor: 0 })}
-              />
-            </div>
-          </section>
+          {facilities.length > 0 && (
+            <section>
+              <h2 className="mb-3 text-k-xs font-bold tracking-widest text-navy-500 uppercase">
+                Getting around
+              </h2>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 lg:gap-4">
+                {facilities.map((room) => (
+                  <FacilityTile
+                    key={room.id}
+                    icon={
+                      room.kind === 'emergency' ? (
+                        <DoorOpen size={30} aria-hidden />
+                      ) : (
+                        <LifeBuoy size={30} aria-hidden />
+                      )
+                    }
+                    label={room.label}
+                    detail={FLOORS[room.floor].name}
+                    onSelect={() => go(room)}
+                  />
+                ))}
+                <FacilityTile
+                  icon={<Footprints size={30} aria-hidden />}
+                  label="Staircase"
+                  detail="Ground to first floor"
+                  onSelect={() => {
+                    const stair = roomById('r_g_06');
+                    if (stair) dispatch({ type: 'selectDestination', roomId: stair.id, floor: 0 });
+                  }}
+                />
+              </div>
+            </section>
+          )}
         </div>
       </div>
 

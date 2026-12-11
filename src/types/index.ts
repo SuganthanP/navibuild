@@ -202,6 +202,7 @@ export type Screen =
   | 'welcome'
   | 'appointment'
   | 'departments'
+  | 'emergency'
   | 'map'
   | 'navigation'
   | 'complete';

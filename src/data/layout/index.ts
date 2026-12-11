@@ -149,7 +149,7 @@ export const ALL_ROOMS: Room[] = [
 
 /** Rooms a visitor can be routed to. Circulation and voids are not destinations. */
 export const DESTINATIONS: Room[] = ALL_ROOMS.filter(
-  (r) => r.kind === 'department' || r.kind === 'facility',
+  (r) => r.kind === 'department' || r.kind === 'facility' || r.kind === 'emergency',
 );
 
 /** Clinical departments only — excludes reception and other facilities. */

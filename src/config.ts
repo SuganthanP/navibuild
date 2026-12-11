@@ -51,3 +51,10 @@ export function formatDistance(modelMm: number): string {
   const m = mm / 1000;
   return `${m < 10 ? m.toFixed(1) : Math.round(m)} m`;
 }
+
+/**
+ * Internal number shown on the emergency assistance screen. Null hides the
+ * line entirely rather than printing a number nobody answers — set it to the
+ * hospital's own extension before the kiosk goes anywhere real.
+ */
+export const HELP_NUMBER: string | null = null;

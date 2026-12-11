@@ -6,6 +6,7 @@ import { IdleOverlay } from '@/components/IdleOverlay';
 import { WelcomeScreen } from '@/pages/WelcomeScreen';
 import { AppointmentScreen } from '@/pages/AppointmentScreen';
 import { DepartmentsScreen } from '@/pages/DepartmentsScreen';
+import { EmergencyScreen } from '@/pages/EmergencyScreen';
 import { MapScreen } from '@/pages/MapScreen';
 import { NavigationScreen } from '@/pages/NavigationScreen';
 import { CompleteScreen } from '@/pages/CompleteScreen';
@@ -15,6 +16,7 @@ const SCREENS: Record<Screen, () => React.JSX.Element> = {
   welcome: WelcomeScreen,
   appointment: AppointmentScreen,
   departments: DepartmentsScreen,
+  emergency: EmergencyScreen,
   map: MapScreen,
   navigation: NavigationScreen,
   complete: CompleteScreen,

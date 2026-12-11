@@ -35,6 +35,16 @@ export const LANDMARKS: Landmark[] = [
     extent: 16,
     synonyms: ['front desk', 'help', 'enquiry', 'information'],
   },
+  {
+    id: 'r_g_exit',
+    floor: 0,
+    label: 'Main Exit',
+    // The south side of the ground floor is open; this is the way out.
+    at: [0, -118],
+    kind: 'emergency',
+    extent: 18,
+    synonyms: ['way out', 'emergency exit', 'leave', 'outside'],
+  },
 ];
 
 /** A square marker centred on the landmark, used where a polygon is required. */

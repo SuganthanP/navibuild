@@ -12,7 +12,7 @@ export function WelcomeScreen() {
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 text-center lg:px-16">
         <h1 className="text-k-3xl font-black tracking-tight text-navy-900">NAVIBUILD</h1>
         <p className="mt-3 text-k-lg font-semibold tracking-[0.18em] text-teal-700 uppercase">
-          Smart Hospital Indoor Navigation
+          Indoor Hospital Navigation System
         </p>
         <p className="mt-5 text-k-lg text-navy-500 lg:mt-8">
           Welcome! Let us help you find your destination.
@@ -54,7 +54,7 @@ export function WelcomeScreen() {
         <TouchButton
           variant="alert"
           icon={<LifeBuoy size={28} aria-hidden />}
-          onClick={() => dispatch({ type: 'go', screen: 'departments' })}
+          onClick={() => dispatch({ type: 'go', screen: 'emergency' })}
         >
           Emergency Assistance
         </TouchButton>
