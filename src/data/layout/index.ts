@@ -2,6 +2,7 @@ import groundJson from './ground.json';
 import firstJson from './first.json';
 import type { Building, FloorId, FloorPlan, Point, Room, RoomKind } from '@/types';
 import { FLOORS } from '@/config';
+import { LANDMARKS, landmarkPolygon } from '../landmarks';
 
 /**
  * Typed view over the JSON that `tools/extract-layout` emits from the CAD.
@@ -34,22 +35,38 @@ interface RawRoom {
 /**
  * Room names, keyed by the extractor's stable ids.
  *
- * Numbered for now: the CAD carries its room names as engraved 3D lettering
- * rather than text, so nothing can be read back from the model. Replacing a
- * value here is all it takes to rename a room across the whole kiosk.
+ * The CAD carries its room names as engraved 3D lettering rather than text,
+ * so nothing can be read back from the model — these come from the physical
+ * model's signage. Ids run west to east on each floor, matching the order the
+ * boards appear on the build. Renaming a room is an edit here and nowhere else.
  */
 export const ROOM_LABELS: Record<string, string> = {
-  r_g_01: 'Room 1',
-  r_g_02: 'Room 2',
-  r_g_03: 'Room 3',
-  r_g_04: 'Room 4',
-  r_f_01: 'Room 5',
-  r_f_02: 'Room 6',
-  r_f_03: 'Room 7',
-  r_f_04: 'Room 8',
+  // Ground floor, west to east.
+  r_g_01: 'Emergency',
+  r_g_02: 'ENT',
+  r_g_03: 'Eye',
+  r_g_04: 'Neuro',
+  // First floor, west to east.
+  r_f_01: 'Cardio',
+  r_f_02: 'Ortho',
+  r_f_03: 'Gyno',
+  r_f_04: 'Radio',
+  // Circulation.
   r_g_05: 'Main Concourse',
   r_f_05: 'First Floor Concourse',
   r_g_06: 'Staircase',
+};
+
+/** Search terms beyond the printed name, so visitors find a room by its trade. */
+const ROOM_SYNONYMS: Record<string, string[]> = {
+  r_g_01: ['casualty', 'accident', 'urgent', 'a&e'],
+  r_g_02: ['ear nose throat', 'ear', 'nose', 'throat', 'otolaryngology'],
+  r_g_03: ['eye', 'ophthalmology', 'optical', 'vision'],
+  r_g_04: ['neurology', 'neurological', 'brain', 'nerve'],
+  r_f_01: ['cardiology', 'heart', 'cardiac', 'ecg'],
+  r_f_02: ['orthopaedics', 'orthopedics', 'bone', 'fracture', 'joint'],
+  r_f_03: ['gynaecology', 'gynecology', 'obstetrics', 'maternity', "women's health"],
+  r_f_04: ['radiology', 'x-ray', 'xray', 'scan', 'imaging', 'ultrasound'],
 };
 
 const asPoint = (p: number[]): Point => [p[0] as number, p[1] as number];
@@ -65,13 +82,32 @@ function toRoom(raw: RawRoom): Room {
     doorNode: raw.doorNode,
   };
   if (raw.kind === 'department') room.departmentId = raw.id;
+  const synonyms = ROOM_SYNONYMS[raw.id];
+  if (synonyms !== undefined) room.synonyms = synonyms;
   return room;
+}
+
+/** Landmarks become rooms so the map, search and router need no special case. */
+function landmarkRooms(floor: FloorId): Room[] {
+  return LANDMARKS.filter((landmark) => landmark.floor === floor).map((landmark) => {
+    const room: Room = {
+      id: landmark.id,
+      floor: landmark.floor,
+      polygon: landmarkPolygon(landmark),
+      centroid: landmark.at,
+      label: landmark.label,
+      kind: landmark.kind,
+      doorNode: `n_${floor === 0 ? 'g' : 'f'}_door_${landmark.id}`,
+    };
+    if (landmark.synonyms !== undefined) room.synonyms = landmark.synonyms;
+    return room;
+  });
 }
 
 function toPlan(raw: typeof groundJson, id: FloorId): FloorPlan {
   return {
     meta: FLOORS[id],
-    rooms: (raw.rooms as RawRoom[]).map(toRoom),
+    rooms: [...(raw.rooms as RawRoom[]).map(toRoom), ...landmarkRooms(id)],
     walls: raw.walls.map((w) => ({
       floor: id,
       from: asPoint(w.from),
@@ -83,11 +119,15 @@ function toPlan(raw: typeof groundJson, id: FloorId): FloorPlan {
 }
 
 /** Door positions, kept beside the plan because only the graph needs them. */
-export const DOORS: Record<string, Point> = Object.fromEntries(
-  [...(groundJson.rooms as RawRoom[]), ...(firstJson.rooms as RawRoom[])]
-    .filter((r) => r.door !== null)
-    .map((r) => [r.id, asPoint(r.door as number[])]),
-);
+export const DOORS: Record<string, Point> = {
+  ...Object.fromEntries(
+    [...(groundJson.rooms as RawRoom[]), ...(firstJson.rooms as RawRoom[])]
+      .filter((r) => r.door !== null)
+      .map((r) => [r.id, asPoint(r.door as number[])]),
+  ),
+  // A landmark is reached at the spot itself; there is no doorway.
+  ...Object.fromEntries(LANDMARKS.map((landmark) => [landmark.id, landmark.at])),
+};
 
 export const STAIRS: Record<FloorId, StairRun[]> = {
   0: groundJson.stairs.map((s) => ({ ...s, bottom: asPoint(s.bottom), top: asPoint(s.top) })),
@@ -108,7 +148,12 @@ export const ALL_ROOMS: Room[] = [
 ];
 
 /** Rooms a visitor can be routed to. Circulation and voids are not destinations. */
-export const DESTINATIONS: Room[] = ALL_ROOMS.filter((r) => r.kind === 'department');
+export const DESTINATIONS: Room[] = ALL_ROOMS.filter(
+  (r) => r.kind === 'department' || r.kind === 'facility',
+);
+
+/** Clinical departments only — excludes reception and other facilities. */
+export const DEPARTMENT_ROOMS: Room[] = ALL_ROOMS.filter((r) => r.kind === 'department');
 
 export const roomById = (id: string): Room | undefined =>
   ALL_ROOMS.find((room) => room.id === id);

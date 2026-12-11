@@ -39,8 +39,8 @@ export function DepartmentsScreen() {
       title="Where do you need to go?"
       subtitle={
         query.trim() === ''
-          ? `${DESTINATIONS.length} rooms across two floors`
-          : `${matches.length} of ${DESTINATIONS.length} rooms match "${query.trim()}"`
+          ? `${DESTINATIONS.length} places across two floors`
+          : `${matches.length} of ${DESTINATIONS.length} match "${query.trim()}"`
       }
     >
       <div className="flex h-full min-h-0 flex-col gap-5">
@@ -72,7 +72,7 @@ export function DepartmentsScreen() {
         <div className="min-h-0 flex-1 overflow-y-auto pr-2">
           {matches.length === 0 ? (
             <p className="mt-16 text-center text-k-lg text-navy-300">
-              Nothing matches that. Try a room number, or a doctor's name.
+              Nothing matches that. Try a department, or a doctor's name.
             </p>
           ) : (
             (Object.values(FLOORS) as (typeof FLOORS)[FloorId][]).map((floor) => {

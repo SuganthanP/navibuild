@@ -8,14 +8,26 @@ import {
 } from './navigationService';
 import { NAV_GRAPH } from './graph';
 import { shortestPath } from './pathfinding';
-import { DESTINATIONS, roomById } from '@/data/layout';
+import { DEPARTMENT_ROOMS, DESTINATIONS, roomById } from '@/data/layout';
 import { APPOINTMENTS, appointmentById } from '@/data/departments';
 
 describe('layout', () => {
-  it('extracts eight destination rooms, four per floor', () => {
-    expect(DESTINATIONS).toHaveLength(8);
-    expect(DESTINATIONS.filter((r) => r.floor === 0)).toHaveLength(4);
-    expect(DESTINATIONS.filter((r) => r.floor === 1)).toHaveLength(4);
+  it('extracts eight department rooms, four per floor', () => {
+    expect(DEPARTMENT_ROOMS).toHaveLength(8);
+    expect(DEPARTMENT_ROOMS.filter((r) => r.floor === 0)).toHaveLength(4);
+    expect(DEPARTMENT_ROOMS.filter((r) => r.floor === 1)).toHaveLength(4);
+  });
+
+  it('names every department from the model signage', () => {
+    expect(DEPARTMENT_ROOMS.map((r) => r.label)).toEqual([
+      'Emergency', 'ENT', 'Eye', 'Neuro', 'Cardio', 'Ortho', 'Gyno', 'Radio',
+    ]);
+  });
+
+  it('adds reception as a destination even though it has no room', () => {
+    const reception = DESTINATIONS.find((r) => r.id === 'r_g_reception');
+    expect(reception?.label).toBe('Reception');
+    expect(findRoute('r_g_reception')).not.toBeNull();
   });
 
   it('gives every destination a polygon and a door', () => {
@@ -114,7 +126,8 @@ describe('choosing a start point', () => {
   it('offers only places with a name on them', () => {
     const options = startOptions();
     expect(options.some((o) => o.kind === 'entrance')).toBe(true);
-    expect(options.filter((o) => o.kind === 'room')).toHaveLength(8);
+    // Eight departments plus reception.
+    expect(options.filter((o) => o.kind === 'room')).toHaveLength(9);
     expect(options.filter((o) => o.kind === 'stair')).toHaveLength(2);
     // No corridor junctions: "spine node 3" means nothing to a visitor.
     expect(options.every((o) => o.label.trim().length > 0)).toBe(true);
@@ -125,7 +138,7 @@ describe('choosing a start point', () => {
     expect(route.crossFloor).toBe(true);
     expect(route.segments.map((s) => s.floor)).toEqual([1, 0]);
     expect(route.instructions.some((i) => i.turn === 'stair-down')).toBe(true);
-    expect(route.instructions[0]!.text).toContain('Room 8');
+    expect(route.instructions[0]!.text).toContain('Radio');
   });
 
   it('is shorter between two rooms on one floor than via the entrance', () => {
@@ -139,13 +152,11 @@ describe('choosing a start point', () => {
     expect(startLabel('n_f_stair')).toContain('First Floor');
   });
 
-  it('still reaches every room from every other room', () => {
-    const doors = startOptions().filter((o) => o.kind === 'room');
-    for (const from of doors) {
-      for (const to of doors) {
-        if (from.nodeId === to.nodeId) continue;
-        const roomId = to.nodeId.replace('n_', 'r_').replace('_door', '');
-        expect(findRoute(roomId, from.nodeId), `${from.nodeId} → ${roomId}`).not.toBeNull();
+  it('still reaches every destination from every other one', () => {
+    for (const from of DESTINATIONS) {
+      for (const to of DESTINATIONS) {
+        if (from.id === to.id) continue;
+        expect(findRoute(to.id, from.doorNode), `${from.id} → ${to.id}`).not.toBeNull();
       }
     }
   });
@@ -153,7 +164,7 @@ describe('choosing a start point', () => {
 
 describe('appointments', () => {
   it('resolves the printed ids, however they are typed', () => {
-    expect(appointmentById('nav1001')?.departmentId).toBe('r_g_01');
+    expect(appointmentById('nav1001')?.departmentId).toBe('r_f_02');
     expect(appointmentById('  NAV1004  ')?.id).toBe('NAV1004');
   });
 

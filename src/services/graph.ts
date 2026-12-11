@@ -37,7 +37,11 @@ function buildFloor(floor: FloorId, nodes: Record<string, GraphNode>, edges: Gra
   const area = concourseBounds(floor);
 
   const doorRooms = plan.rooms.filter((room) => DOORS[room.id] !== undefined);
-  const spineY = Math.min(...doorRooms.map((room) => DOORS[room.id]![1])) - SPINE_OFFSET;
+  // The spine runs along the line of department doors. Landmarks standing out
+  // in the concourse attach to it as stubs rather than defining where it sits.
+  const departmentDoors = doorRooms.filter((room) => room.kind === 'department');
+  const spineY =
+    Math.min(...departmentDoors.map((room) => DOORS[room.id]![1])) - SPINE_OFFSET;
 
   /** Everything that needs to meet the spine, by x. */
   const attachments: { x: number; landmark?: string }[] = [];
