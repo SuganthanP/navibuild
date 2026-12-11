@@ -14,8 +14,8 @@ export function ViewToggle({
   onChange: (view: MapView) => void;
 }) {
   const options: { id: MapView; label: string; icon: React.ReactNode }[] = [
-    { id: '3d', label: '3D', icon: <Box size={24} aria-hidden /> },
-    { id: 'plan', label: 'Plan', icon: <Map size={24} aria-hidden /> },
+    { id: '3d', label: '3D', icon: <Box size={22} aria-hidden /> },
+    { id: 'plan', label: 'Plan', icon: <Map size={22} aria-hidden /> },
   ];
   return (
     <div className="inline-flex gap-1 rounded-tile bg-sky-100 p-1.5 lg:gap-2 lg:p-2">
@@ -32,7 +32,9 @@ export function ViewToggle({
           }`}
         >
           {option.icon}
-          {option.label}
+          <span data-long className="hidden sm:inline">
+            {option.label}
+          </span>
         </button>
       ))}
     </div>

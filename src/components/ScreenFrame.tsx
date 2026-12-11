@@ -25,7 +25,7 @@ export function ScreenFrame({
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-start justify-between gap-4 border-b border-navy-100 bg-white px-5 py-4 lg:gap-8 lg:px-10 lg:py-5">
+      <header className="screen-header flex items-start justify-between gap-4 border-b border-navy-100 bg-white px-5 py-4 lg:gap-8 lg:px-10 lg:py-5">
         <div className="min-w-0">
           <h1 className="truncate text-k-xl font-bold text-navy-900">{title}</h1>
           {subtitle !== undefined && (
@@ -36,26 +36,28 @@ export function ScreenFrame({
           {showBack && (
             <TouchButton
               variant="quiet"
-              icon={<ArrowLeft size={28} aria-hidden />}
+              aria-label="Back"
+              icon={<ArrowLeft size={26} aria-hidden className="shrink-0" />}
               onClick={() => dispatch({ type: 'back' })}
             >
-              Back
+              <span className="hidden sm:inline">Back</span>
             </TouchButton>
           )}
           <TouchButton
             variant="quiet"
-            icon={<RotateCcw size={28} aria-hidden />}
+            aria-label="Start over"
+            icon={<RotateCcw size={26} aria-hidden className="shrink-0" />}
             onClick={() => dispatch({ type: 'reset' })}
           >
-            Start Over
+            <span className="hidden sm:inline">Start Over</span>
           </TouchButton>
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-hidden px-5 py-4 lg:px-10 lg:py-6">{children}</main>
+      <main className="screen-main min-h-0 flex-1 overflow-hidden px-5 py-4 lg:px-10 lg:py-6">{children}</main>
 
       {footer !== undefined && (
-        <footer className="border-t border-navy-100 bg-white px-5 py-3 lg:px-10 lg:py-4">{footer}</footer>
+        <footer className="screen-footer border-t border-navy-100 bg-white px-5 py-3 lg:px-10 lg:py-4">{footer}</footer>
       )}
     </div>
   );

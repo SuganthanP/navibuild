@@ -76,9 +76,20 @@
   html,
   body,
   #root {
-    height: 100%;
+    /* dvh, not vh: a phone's address bar slides in and out, and vh measures
+       the tallest state, which pushes the footer off the bottom of the
+       screen for as long as the bar is showing. */
+    height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
+  }
+
+  @supports not (height: 100dvh) {
+    html,
+    body,
+    #root {
+      height: 100%;
+    }
   }
 
   body {
@@ -122,6 +133,80 @@
   }
 }
 
+@layer components {
+  /**
+   * The directions screen: map and written steps.
+   *
+   * Written as one rule rather than a stack of responsive utilities because
+   * the three cases genuinely conflict, and utility ordering decided which
+   * won rather than the media query. Portrait stacks the map above the steps;
+   * a landscape phone is too short for that and puts them side by side; a
+   * kiosk or desktop does the same with more room for the steps.
+   */
+  .nav-split {
+    display: grid;
+    min-height: 0;
+    gap: 0.75rem;
+    grid-template-rows: minmax(17.5rem, 1.2fr) minmax(0, 1fr);
+  }
+
+  @media (orientation: landscape) and (max-width: 63.99rem) {
+    .nav-split {
+      grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 38%);
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav-split {
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr) minmax(16.25rem, 32%);
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+}
+
+@layer components {
+  /**
+   * Map controls: floor tabs and the 3D/plan toggle.
+   *
+   * Never wrap. Wrapping cost the map a whole row of height, which on a
+   * phone is most of the map — a second row of buttons is a worse trade
+   * than a rare sideways nudge.
+   */
+  .map-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .map-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-controls > * {
+    flex-shrink: 0;
+  }
+
+  /* On the narrowest phones the tabs and the view toggle are a few pixels
+     from fitting; trimming the padding is cheaper than a scroll nobody
+     expects on a two-item row. */
+  @media (max-width: 22.5rem) {
+    .map-controls {
+      gap: 0.5rem;
+    }
+
+    .map-controls button {
+      padding-inline: 0.5rem;
+    }
+  }
+
+}
+
 @layer utilities {
   /* Marching dashes for the active route polyline. */
   @keyframes route-march {
@@ -155,5 +240,47 @@
     .animate-destination {
       animation: none;
     }
+  }
+}
+
+/**
+ * A landscape phone is wide enough to escape the small-screen breakpoints
+ * but far too short for what they let through — the chrome alone ate more
+ * than half the screen and left the map 74px tall. Height is what matters
+ * here, so these cut the chrome back regardless of width.
+ *
+ * Deliberately outside @layer: Tailwind's utilities layer outranks the
+ * components layer, so `padding-block` declared in there never beat `py-4`.
+ * Unlayered rules outrank every layer.
+ */
+@media (max-height: 30rem) {
+  .map-controls [data-long] {
+    display: none;
+  }
+
+  .map-controls [data-short] {
+    display: inline;
+  }
+
+  .screen-header,
+  .screen-footer,
+  .screen-main {
+    padding-block: 0.4rem;
+  }
+
+  .screen-header h1 {
+    font-size: var(--text-k-base);
+  }
+
+  .screen-header p {
+    display: none;
+  }
+
+  /* The 88px target is sized for someone standing at a kiosk. On a phone
+     held in two hands there is no room for it, and 44px still clears the
+     accessibility minimum. */
+  .screen-header button,
+  .screen-footer button {
+    min-height: 2.75rem;
   }
 }

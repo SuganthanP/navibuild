@@ -28,8 +28,8 @@ export const STOREY_HEIGHT = 83;
 export const STAIR_COST = STOREY_HEIGHT * 3;
 
 export const FLOORS: Record<FloorId, FloorMeta> = {
-  0: { id: 0, name: 'Ground Floor', slabZ: 0, sectionZ: 40 },
-  1: { id: 1, name: 'First Floor', slabZ: STOREY_HEIGHT, sectionZ: 125 },
+  0: { id: 0, name: 'Ground Floor', shortName: 'Ground', slabZ: 0, sectionZ: 40 },
+  1: { id: 1, name: 'First Floor', shortName: 'First', slabZ: STOREY_HEIGHT, sectionZ: 125 },
 };
 
 /** Idle before the "still there?" prompt, and the prompt's own countdown. */

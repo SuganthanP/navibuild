@@ -29,9 +29,20 @@ export function FloorTabs({
               selected ? 'bg-white text-navy-900 shadow-card' : 'text-navy-500 active:bg-sky-200'
             }`}
           >
-            {floor.name}
+            <span data-short className="sm:hidden">
+              {floor.shortName}
+            </span>
+            <span data-long className="hidden sm:inline">
+              {floor.name}
+            </span>
+            {/* The dot is a nicety; on a phone it costs width the map needs,
+                and the selected tab already says which floor is showing. */}
             {routeFloors?.includes(floor.id) && (
-              <span className="h-2.5 w-2.5 rounded-full bg-teal-500" aria-label="on your route" />
+              <span
+                data-long
+                className="hidden h-2.5 w-2.5 rounded-full bg-teal-500 sm:block"
+                aria-label="on your route"
+              />
             )}
           </button>
         );

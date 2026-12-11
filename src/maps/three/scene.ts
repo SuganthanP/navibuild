@@ -34,7 +34,10 @@ export function createBuildingScene(): BuildingScene {
 
   const camera = new THREE.PerspectiveCamera(42, 1, 10, 4000);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Phones report 3x and render four times the pixels of 1.5x for no visible
+  // gain on flat-shaded white walls; the frame rate costs plenty.
+  const maxPixelRatio = window.innerWidth < 640 ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
 
   const labelRenderer = new CSS2DRenderer();
   labelRenderer.domElement.style.position = 'absolute';
@@ -57,7 +60,13 @@ export function createBuildingScene(): BuildingScene {
   scene.add(fill);
 
   const floors: Record<FloorId, FloorGroup> = { 0: buildFloor(0), 1: buildFloor(1) };
-  const labels: Record<FloorId, CSS2DObject[]> = { 0: [], 1: [] };
+
+  interface Label {
+    object: CSS2DObject;
+    element: HTMLDivElement;
+    kind: string;
+  }
+  const labels: Record<FloorId, Label[]> = { 0: [], 1: [] };
 
   for (const id of [0, 1] as FloorId[]) {
     scene.add(floors[id].group);
@@ -65,12 +74,33 @@ export function createBuildingScene(): BuildingScene {
       if (room.kind === 'corridor') continue;
       const element = document.createElement('div');
       element.textContent = room.shortLabel ?? room.label;
-      element.className =
-        'pointer-events-none select-none rounded-full bg-white/85 px-3 py-1 text-[13px] font-bold text-navy-900 shadow-sm ring-1 ring-navy-100';
-      const label = new CSS2DObject(element);
-      label.position.set(room.centroid[0], FLOORS[id].slabZ + 26, -room.centroid[1]);
-      floors[id].group.add(label);
-      labels[id].push(label);
+      const object = new CSS2DObject(element);
+      object.position.set(room.centroid[0], FLOORS[id].slabZ + 26, -room.centroid[1]);
+      floors[id].group.add(object);
+      labels[id].push({ object, element, kind: room.kind });
+    }
+  }
+
+  /**
+   * Whether the panel is too small for a full set of labels.
+   *
+   * Measured from the canvas, not the window: a landscape phone is 844 px
+   * wide — comfortably past any small-screen breakpoint — while giving the
+   * map a 470 x 174 box in which eight pills plus the facilities piled on
+   * top of each other.
+   */
+  let compact = false;
+
+  /** Departments always earn a label; the rest only when there is room. */
+  function applyLabels() {
+    for (const id of [0, 1] as FloorId[]) {
+      const focused = id === activeFloor;
+      for (const label of labels[id]) {
+        label.object.visible = focused && (!compact || label.kind === 'department');
+        label.element.className = compact
+          ? 'pointer-events-none select-none rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-bold text-navy-900 shadow-sm ring-1 ring-navy-100'
+          : 'pointer-events-none select-none rounded-full bg-white/85 px-3 py-1 text-[13px] font-bold text-navy-900 shadow-sm ring-1 ring-navy-100';
+      }
     }
   }
 
@@ -86,11 +116,30 @@ export function createBuildingScene(): BuildingScene {
   let highlight: string | null = null;
 
   /**
-   * Framed so the 450 × 250 mm footprint fills the panel with a little air.
-   * Pulled back further the building reads as a model on a table; closer and
-   * the far rooms fall outside the frustum.
+   * Viewing direction. The distance along it is worked out from the panel's
+   * shape rather than fixed: a single hard-coded position framed the building
+   * nicely on a wide kiosk panel and cut its ends off on a phone, where the
+   * canvas is narrow and the horizontal field of view much tighter.
    */
-  const DEFAULT_CAMERA = new THREE.Vector3(centre.x + 40, 300, centre.z + 380);
+  const VIEW_DIRECTION = new THREE.Vector3(40, 300, 380).normalize();
+
+  /** Radius of a sphere enclosing the whole building, in model mm. */
+  const BUILDING_RADIUS = Math.hypot(
+    (bounds.maxX - bounds.minX) / 2,
+    (bounds.maxY - bounds.minY) / 2,
+    110,
+  );
+
+  /** Place the camera so the building fits whatever shape the panel is. */
+  function frameCamera() {
+    const vFov = (camera.fov * Math.PI) / 180;
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+    const distance =
+      (BUILDING_RADIUS / Math.sin(Math.min(vFov, hFov) / 2)) * 0.78;
+    camera.position.copy(centre).addScaledVector(VIEW_DIRECTION, distance);
+    controls?.target.copy(centre);
+    controls?.update();
+  }
 
   function applyFloorVisibility() {
     for (const id of [0, 1] as FloorId[]) {
@@ -100,8 +149,8 @@ export function createBuildingScene(): BuildingScene {
         material.opacity = focused ? 1 : FADED;
         material.depthWrite = focused;
       }
-      for (const label of labels[id]) label.visible = focused;
     }
+    applyLabels();
     applyHighlight();
   }
 
@@ -155,6 +204,9 @@ export function createBuildingScene(): BuildingScene {
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight);
     labelRenderer.setSize(clientWidth, clientHeight);
+    compact = clientWidth < 520 || clientHeight < 300;
+    applyLabels();
+    frameCamera();
   }
 
   let observer: ResizeObserver | null = null;
@@ -182,6 +234,13 @@ export function createBuildingScene(): BuildingScene {
       host = element;
       element.appendChild(renderer.domElement);
       element.appendChild(labelRenderer.domElement);
+      // Taken out of flow deliberately. setSize writes a CSS width onto the
+      // canvas, and in a grid track that sizes to its content the canvas then
+      // widens the track, which fires the ResizeObserver, which sizes the
+      // canvas wider still. Absolute positioning breaks that loop: the canvas
+      // can only ever follow its host's size, never drive it.
+      renderer.domElement.style.position = 'absolute';
+      renderer.domElement.style.inset = '0';
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.touchAction = 'none';
 
@@ -195,8 +254,6 @@ export function createBuildingScene(): BuildingScene {
       // underneath is disorienting and there is nothing down there.
       controls.maxPolarAngle = Math.PI / 2.12;
       controls.target.copy(centre);
-      camera.position.copy(DEFAULT_CAMERA);
-      controls.update();
 
       element.addEventListener('pointerdown', handleTap);
       observer = new ResizeObserver(resize);
@@ -247,9 +304,7 @@ export function createBuildingScene(): BuildingScene {
     },
 
     resetView() {
-      camera.position.copy(DEFAULT_CAMERA);
-      controls?.target.copy(centre);
-      controls?.update();
+      frameCamera();
     },
 
     onRoomTap(handler) {

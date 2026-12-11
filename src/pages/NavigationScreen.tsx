@@ -149,9 +149,9 @@ export function NavigationScreen() {
         </div>
       }
     >
-      <div className="grid h-full min-h-0 grid-rows-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,32%)] lg:grid-rows-1 lg:gap-8">
-        <div className="flex min-h-0 flex-col gap-3 lg:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="nav-split h-full">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:gap-4">
+          <div className="map-controls">
             <FloorTabs
               active={activeFloor}
               onChange={(floor) => dispatch({ type: 'setFloor', floor })}

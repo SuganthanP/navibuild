@@ -50,7 +50,7 @@ export function AppointmentScreen() {
       title="Find My Appointment"
       subtitle="Enter the appointment ID printed on your slip"
     >
-      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-5 overflow-y-auto lg:grid-cols-[minmax(0,38%)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-10 lg:overflow-hidden">
+      <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-5 overflow-y-auto lg:grid-cols-[minmax(0,38%)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-10 lg:overflow-hidden">
         <div className="flex flex-col gap-5">
           <div
             className="flex items-center justify-center gap-2 rounded-card bg-white px-6 py-5 shadow-card ring-1 ring-navy-100"

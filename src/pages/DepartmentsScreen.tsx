@@ -134,8 +134,8 @@ export function DepartmentsScreen() {
 
       {keyboardOpen && (
         <div className="fixed inset-0 z-40 flex flex-col justify-end bg-navy-900/50">
-          <div className="max-h-[80vh] overflow-y-auto rounded-t-card bg-sky-50 px-4 pt-5 pb-6 shadow-lift lg:px-10 lg:pt-7 lg:pb-9">
-            <div className="mb-6 flex items-center gap-5">
+          <div className="max-h-[85dvh] overflow-y-auto rounded-t-card bg-sky-50 px-3 pt-4 pb-5 shadow-lift lg:px-10 lg:pt-7 lg:pb-9">
+            <div className="mb-4 flex items-center gap-3 lg:mb-6 lg:gap-5">
               <Search size={30} className="text-navy-300" aria-hidden />
               <p className="flex-1 border-b-2 border-teal-500 pb-2 text-k-lg font-semibold text-navy-900">
                 {query === '' ? <span className="text-navy-300">Type to search</span> : query}

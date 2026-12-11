@@ -17,6 +17,8 @@ export interface FloorMeta {
   id: FloorId;
   /** Shown on tabs and in instructions. */
   name: string;
+  /** Tab label where the full name would crowd out the view controls. */
+  shortName: string;
   /** Slab top in model mm. */
   slabZ: number;
   /** Height at which the CAD was sectioned to extract this plan. */

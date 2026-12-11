@@ -58,7 +58,7 @@ export function WelcomeScreen() {
         >
           Emergency Assistance
         </TouchButton>
-        <span className="ml-auto">
+        <span className="lg:ml-auto">
           <ModelLinkButton />
         </span>
       </div>
