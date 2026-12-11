@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   NAVIBUILD kiosk design tokens
+   Palette: white ground, navy structure, teal wayfinding accent,
+   light blue surfaces. Teal is reserved for the active route and
+   primary action so it always reads as "go here".
+   ─────────────────────────────────────────────────────────────── */
+@theme {
+  --color-navy-50:  #EEF3F9;
+  --color-navy-100: #D5E0EE;
+  --color-navy-300: #8CA6C7;
+  --color-navy-500: #3C5E8F;
+  --color-navy-700: #13315C;
+  --color-navy-900: #0B2545;
+
+  --color-teal-100: #D3F3F0;
+  --color-teal-300: #6FD8CF;
+  --color-teal-500: #10B5A8;
+  --color-teal-700: #0E8880;
+  --color-teal-900: #0A5F5A;
+
+  --color-sky-50:  #F5FAFD;
+  --color-sky-100: #E6F0F7;
+  --color-sky-200: #CFE3F0;
+  --color-sky-400: #8FC2E0;
+
+  --color-alert-100: #FBE2E6;
+  --color-alert-500: #D7263D;
+  --color-alert-700: #A81B2D;
+
+  /* Map fills, keyed to Room.kind */
+  --color-map-department: #DCEAF6;
+  --color-map-facility:   #E9EEF2;
+  --color-map-corridor:   #FAFCFE;
+  --color-map-waiting:    #FFF4DB;
+  --color-map-vertical:   #E2DCF6;
+  --color-map-emergency:  #FBE2E6;
+  --color-map-entrance:   #D9F2E4;
+  --color-map-wall:       #0B2545;
+  --color-map-route:      #10B5A8;
+
+  /* Touch-scale type. Kiosk is read standing, ~700 mm away. */
+  --text-k-xs:   0.9375rem;  /* 15px — captions only */
+  --text-k-sm:   1.125rem;   /* 18px — body minimum */
+  --text-k-base: 1.375rem;   /* 22px — default body */
+  --text-k-lg:   1.75rem;    /* 28px — card titles */
+  --text-k-xl:   2.25rem;    /* 36px — screen headings */
+  --text-k-2xl:  3rem;       /* 48px — hero */
+  --text-k-3xl:  4.25rem;    /* 68px — wordmark */
+
+  --radius-card: 1.5rem;
+  --radius-tile: 1.25rem;
+
+  --shadow-card: 0 2px 4px rgb(11 37 69 / 0.04), 0 12px 28px -8px rgb(11 37 69 / 0.14);
+  --shadow-lift: 0 4px 8px rgb(11 37 69 / 0.06), 0 22px 48px -12px rgb(11 37 69 / 0.22);
+
+  /* Minimum touch target. Never size an interactive element below this. */
+  --spacing-touch: 5.5rem; /* 88px */
+}
+
+/* ── Kiosk hardening ─────────────────────────────────────────── */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-sky-50);
+    color: var(--color-navy-900);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--text-k-base);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Nothing in a kiosk should be selectable or draggable except inputs. */
+  * {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  img,
+  svg {
+    -webkit-user-drag: none;
+  }
+
+  button {
+    touch-action: manipulation;
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Visible focus for accessibility audits, suppressed for touch. */
+  :focus-visible {
+    outline: 3px solid var(--color-teal-500);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Marching dashes for the active route polyline. */
+  @keyframes route-march {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  .animate-route {
+    animation: route-march 1s linear infinite;
+  }
+
+  @keyframes destination-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(1.12);
+    }
+  }
+  .animate-destination {
+    animation: destination-pulse 1.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-route,
+    .animate-destination {
+      animation: none;
+    }
+  }
+}

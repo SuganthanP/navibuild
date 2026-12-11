@@ -1,0 +1,62 @@
+import { ArrowLeft, RotateCcw } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useKiosk } from '@/kiosk/KioskProvider';
+import { TouchButton } from './TouchButton';
+
+/**
+ * Shared chrome for every screen except Welcome: title block on the left,
+ * Back and Start Over always in the same place. Consistent control
+ * placement is most of what makes a kiosk feel trustworthy.
+ */
+export function ScreenFrame({
+  title,
+  subtitle,
+  children,
+  footer,
+  showBack = true,
+}: {
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  showBack?: boolean;
+}) {
+  const { dispatch } = useKiosk();
+
+  return (
+    <div className="flex h-full flex-col">
+      <header className="flex items-start justify-between gap-8 border-b border-navy-100 bg-white px-10 py-5">
+        <div className="min-w-0">
+          <h1 className="truncate text-k-xl font-bold text-navy-900">{title}</h1>
+          {subtitle !== undefined && (
+            <p className="mt-1 truncate text-k-sm text-navy-500">{subtitle}</p>
+          )}
+        </div>
+        <div className="flex shrink-0 gap-4">
+          {showBack && (
+            <TouchButton
+              variant="quiet"
+              icon={<ArrowLeft size={28} aria-hidden />}
+              onClick={() => dispatch({ type: 'back' })}
+            >
+              Back
+            </TouchButton>
+          )}
+          <TouchButton
+            variant="quiet"
+            icon={<RotateCcw size={28} aria-hidden />}
+            onClick={() => dispatch({ type: 'reset' })}
+          >
+            Start Over
+          </TouchButton>
+        </div>
+      </header>
+
+      <main className="min-h-0 flex-1 overflow-hidden px-10 py-6">{children}</main>
+
+      {footer !== undefined && (
+        <footer className="border-t border-navy-100 bg-white px-10 py-4">{footer}</footer>
+      )}
+    </div>
+  );
+}

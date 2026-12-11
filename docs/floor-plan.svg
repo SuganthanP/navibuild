@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2064" height="868" viewBox="0 0 1032 434" font-family="Inter, system-ui, sans-serif">
+<rect width="1032" height="434" fill="#ffffff"/>
+<text x="34" y="54" font-size="19" font-weight="700" fill="#0B2545">Ground Floor</text>
+<text x="34" y="76" font-size="11" fill="#3C5E8F">section z = 40 mm · 6 spaces · 450 × 250 mm</text>
+<g transform="translate(34,358) scale(1,-1) translate(225,125)">
+<polygon points="-221.5,-22.5 -127.5,-22.5 -127.5,121.5 -221.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="-123.5,-22.5 -27.5,-22.5 -27.5,121.5 -123.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="27.5,-22.5 122.5,-22.5 122.5,121.5 27.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="127.5,-22.5 221.5,-22.5 221.5,121.5 127.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="-221.5,-125.5 221.5,-125.5 221.5,-122.5 119.5,-122.5 119.5,-121.5 160.5,-121.5 160.5,-82.5 119.5,-82.5 119.5,-81.5 221.5,-81.5 221.5,-27.5 23.5,-27.5 23.5,-26.5 22.5,-26.5 22.5,121.5 -23.5,121.5 -23.5,-22.5 -22.5,-22.5 -22.5,-23.5 -23.5,-23.5 -23.5,-25.5 -22.5,-25.5 -22.5,-26.5 -221.5,-26.5" fill="#FAFCFE" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="161.5,-121.5 221.5,-121.5 221.5,-82.5 161.5,-82.5" fill="#E2DCF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<line x1="120" y1="-122" x2="222" y2="-122" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="222" y1="-82" x2="120" y2="-82" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="160.8" y1="-82" x2="160.8" y2="-122" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="222" y1="-122" x2="222" y2="-82" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="125" x2="-225" y2="-125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-222" y1="-125" x2="-222" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="123.5" y1="125" x2="123.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="126.5" y1="-26.5" x2="126.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-26.5" y1="125" x2="-26.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-23.5" y1="-26.5" x2="-23.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="26.5" y1="-26.5" x2="26.5" y2="122" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="23.5" y1="125" x2="23.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-123.5" y1="-26.5" x2="-123.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-126.5" y1="125" x2="-126.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="23.5" y1="-26.5" x2="225" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="-23.5" x2="23.5" y2="-23.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="222" y1="125" x2="222" y2="-125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="-125" x2="225" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="122" x2="225" y2="122" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="125" x2="-225" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="-26.5" x2="-23.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-23.5" y1="-23.5" x2="-225" y2="-23.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<rect x="120" y="-122" width="102" height="40" fill="none" stroke="#5B4BB7" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="130.2" y1="-122" x2="130.2" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="140.4" y1="-122" x2="140.4" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="150.6" y1="-122" x2="150.6" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="160.8" y1="-122" x2="160.8" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="171" y1="-122" x2="171" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="181.2" y1="-122" x2="181.2" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="191.39999999999998" y1="-122" x2="191.39999999999998" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="201.60000000000002" y1="-122" x2="201.60000000000002" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="211.8" y1="-122" x2="211.8" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<circle cx="120" cy="-102" r="4" fill="#5B4BB7"/>
+<circle cx="222" cy="-102" r="4" fill="none" stroke="#5B4BB7" stroke-width="2"/>
+<rect x="-252.05" y="-78.9" width="63.1" height="3" fill="#D7263D"/>
+<rect x="-193.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="-93.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="54.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="154.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<circle cx="-173.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="-73.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="74.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="174.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+</g>
+<circle cx="84.5" cy="183.5" r="13" fill="#0B2545"/>
+<text x="84.5" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="84.5" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_01 · department</text>
+<text x="84.5" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">94 × 144 mm</text>
+<circle cx="183.5" cy="183.5" r="13" fill="#0B2545"/>
+<text x="183.5" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="183.5" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_02 · department</text>
+<text x="183.5" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">96 × 144 mm</text>
+<circle cx="334" cy="183.5" r="13" fill="#0B2545"/>
+<text x="334" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="334" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_03 · department</text>
+<text x="334" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">95 × 144 mm</text>
+<circle cx="433.5" cy="183.5" r="13" fill="#0B2545"/>
+<text x="433.5" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="433.5" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_04 · department</text>
+<text x="433.5" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">94 × 144 mm</text>
+<circle cx="248.2" cy="290.2" r="13" fill="#0B2545"/>
+<text x="248.2" y="295.2" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="248.2" y="319.2" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_05 · corridor</text>
+<text x="248.2" y="331.2" font-size="9" fill="#8CA6C7" text-anchor="middle">443 × 247 mm</text>
+<circle cx="450.5" cy="335" r="13" fill="#0B2545"/>
+<text x="450.5" y="340" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="450.5" y="364" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_g_06 · vertical</text>
+<text x="450.5" y="376" font-size="9" fill="#8CA6C7" text-anchor="middle">60 × 39 mm</text>
+<text x="548" y="54" font-size="19" font-weight="700" fill="#0B2545">First Floor</text>
+<text x="548" y="76" font-size="11" fill="#3C5E8F">section z = 125 mm · 5 spaces · 450 × 250 mm</text>
+<g transform="translate(548,358) scale(1,-1) translate(225,125)">
+<polygon points="-221.5,-22.5 -127.5,-22.5 -127.5,121.5 -221.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="-122.5,-22.5 -27.5,-22.5 -27.5,121.5 -122.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="26.5,-22.5 122.5,-22.5 122.5,121.5 27.5,121.5 27.5,49.5 26.5,49.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="127.5,-22.5 221.5,-22.5 221.5,121.5 127.5,121.5" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<polygon points="-225.5,-125.5 225.5,-125.5 225.5,-27.5 23.5,-27.5 23.5,-26.5 22.5,-26.5 22.5,121.5 -22.5,121.5 -22.5,-27.5 -225.5,-27.5" fill="#FAFCFE" stroke="#8CA6C7" stroke-width="0.8"/>
+<line x1="-26.5" y1="125" x2="-26.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-23.5" y1="-26.5" x2="-23.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="126.5" y1="-26.5" x2="126.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="123.5" y1="125" x2="123.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="23.5" y1="125" x2="23.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="26.5" y1="-26.5" x2="26.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-123.5" y1="-26.5" x2="-123.5" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-126.5" y1="125" x2="-126.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="-23.5" x2="23.5" y2="-23.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="23.5" y1="-26.5" x2="225" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="122" x2="225" y2="122" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="125" x2="-225" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="125" x2="-225" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-222" y1="-26.5" x2="-222" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="225" y1="-26.5" x2="225" y2="125" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="222" y1="125" x2="222" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-23.5" y1="-23.5" x2="-225" y2="-23.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="-225" y1="-26.5" x2="-23.5" y2="-26.5" stroke="#0B2545" stroke-width="2.4" stroke-linecap="square"/>
+<rect x="120" y="-122" width="102" height="40" fill="none" stroke="#5B4BB7" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="130.2" y1="-122" x2="130.2" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="140.4" y1="-122" x2="140.4" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="150.6" y1="-122" x2="150.6" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="160.8" y1="-122" x2="160.8" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="171" y1="-122" x2="171" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="181.2" y1="-122" x2="181.2" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="191.39999999999998" y1="-122" x2="191.39999999999998" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="201.60000000000002" y1="-122" x2="201.60000000000002" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<line x1="211.8" y1="-122" x2="211.8" y2="-82" stroke="#5B4BB7" stroke-width="0.6"/>
+<circle cx="120" cy="-102" r="4" fill="#5B4BB7"/>
+<circle cx="222" cy="-102" r="4" fill="none" stroke="#5B4BB7" stroke-width="2"/>
+<rect x="-193.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="-93.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="54.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<rect x="154.5" y="-29.5" width="40" height="3" fill="#D7263D"/>
+<circle cx="-173.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="-73.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="74.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+<circle cx="174.5" cy="-22.5" r="5" fill="#ffffff" stroke="#D7263D" stroke-width="2"/>
+</g>
+<circle cx="598.5" cy="183.5" r="13" fill="#0B2545"/>
+<text x="598.5" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="598.5" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_f_01 · department</text>
+<text x="598.5" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">94 × 144 mm</text>
+<circle cx="698" cy="183.5" r="13" fill="#0B2545"/>
+<text x="698" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="698" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_f_02 · department</text>
+<text x="698" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">95 × 144 mm</text>
+<circle cx="847.7" cy="183.7" r="13" fill="#0B2545"/>
+<text x="847.7" y="188.7" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="847.7" y="212.7" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_f_03 · department</text>
+<text x="847.7" y="224.7" font-size="9" fill="#8CA6C7" text-anchor="middle">96 × 144 mm</text>
+<circle cx="947.5" cy="183.5" r="13" fill="#0B2545"/>
+<text x="947.5" y="188.5" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="947.5" y="212.5" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_f_04 · department</text>
+<text x="947.5" y="224.5" font-size="9" fill="#8CA6C7" text-anchor="middle">94 × 144 mm</text>
+<circle cx="773" cy="293.2" r="13" fill="#0B2545"/>
+<text x="773" y="298.2" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="773" y="322.2" font-size="9.5" fill="#3C5E8F" text-anchor="middle">r_f_05 · corridor</text>
+<text x="773" y="334.2" font-size="9" fill="#8CA6C7" text-anchor="middle">451 × 247 mm</text>
+<rect x="34" y="407" width="13" height="13" fill="#DCEAF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<text x="54" y="417" font-size="11" fill="#3C5E8F">room</text>
+<rect x="214" y="407" width="13" height="13" fill="#FAFCFE" stroke="#8CA6C7" stroke-width="0.8"/>
+<text x="234" y="417" font-size="11" fill="#3C5E8F">circulation</text>
+<rect x="394" y="407" width="13" height="13" fill="#E2DCF6" stroke="#8CA6C7" stroke-width="0.8"/>
+<text x="414" y="417" font-size="11" fill="#3C5E8F">stair void</text>
+<rect x="574" y="407" width="13" height="13" fill="#D7263D" stroke="#8CA6C7" stroke-width="0.8"/>
+<text x="594" y="417" font-size="11" fill="#3C5E8F">signage plate / inferred door</text>
+</svg>
