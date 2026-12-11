@@ -34,10 +34,10 @@
 // The strip is laid along the walking path, not in room-number order, so the
 // blocks run in the order a visitor would pass them:
 //
-//   block 1  Neuro        LEDs  0-11     block 5  Cardio   LEDs 48-59
-//   block 2  Eye          LEDs 12-23     block 6  Ortho    LEDs 60-71
-//   block 3  ENT          LEDs 24-35     block 7  Gyno     LEDs 72-83
-//   block 4  Emergency    LEDs 36-47     block 8  Radio    LEDs 84-95
+//   block 1  Emergency    LEDs  0-11     block 5  Neurology     LEDs 48-59
+//   block 2  ENT          LEDs 12-23     block 6  Cardiology    LEDs 60-71
+//   block 3  Gynaecology  LEDs 24-35     block 7  Radiology     LEDs 72-83
+//   block 4  Ophthalmology LEDs 36-47    block 8  Orthopaedics  LEDs 84-95
 //
 // Power: only one block of twelve is ever lit, so draw stays near 0.7 A at
 // this brightness even though the strip itself is 96 LEDs long.
@@ -96,14 +96,14 @@ void highlightDepartment(int dept) {
 
   uint32_t deptColor;
   switch (dept) {
-    case 1: deptColor = strip.Color(150, 0, 255); break; // Neuro      violet
-    case 2: deptColor = strip.Color(0, 200, 255); break; // Eye        cyan
-    case 3: deptColor = strip.Color(255, 180, 0); break; // ENT        amber
-    case 4: deptColor = strip.Color(255, 0, 0);   break; // Emergency  red
-    case 5: deptColor = strip.Color(255, 0, 120); break; // Cardio     pink
-    case 6: deptColor = strip.Color(0, 255, 90);  break; // Ortho      green
-    case 7: deptColor = strip.Color(255, 90, 160); break; // Gyno      rose
-    case 8: deptColor = strip.Color(0, 90, 255);  break; // Radio      blue
+    case 1: deptColor = strip.Color(255, 0, 0);   break; // Emergency      red
+    case 2: deptColor = strip.Color(255, 180, 0); break; // ENT            amber
+    case 3: deptColor = strip.Color(255, 90, 160); break; // Gynaecology   rose
+    case 4: deptColor = strip.Color(0, 200, 255); break; // Ophthalmology  cyan
+    case 5: deptColor = strip.Color(150, 0, 255); break; // Neurology      violet
+    case 6: deptColor = strip.Color(255, 0, 120); break; // Cardiology     pink
+    case 7: deptColor = strip.Color(0, 90, 255);  break; // Radiology      blue
+    case 8: deptColor = strip.Color(0, 255, 90);  break; // Orthopaedics   green
     default: deptColor = strip.Color(255, 255, 255); break;
   }
 

@@ -64,7 +64,7 @@ export function createBuildingScene(): BuildingScene {
     for (const room of BUILDING.floors[id].rooms) {
       if (room.kind === 'corridor') continue;
       const element = document.createElement('div');
-      element.textContent = room.label;
+      element.textContent = room.shortLabel ?? room.label;
       element.className =
         'pointer-events-none select-none rounded-full bg-white/85 px-3 py-1 text-[13px] font-bold text-navy-900 shadow-sm ring-1 ring-navy-100';
       const label = new CSS2DObject(element);

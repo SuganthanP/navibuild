@@ -20,7 +20,8 @@ describe('layout', () => {
 
   it('names every department from the model signage', () => {
     expect(DEPARTMENT_ROOMS.map((r) => r.label)).toEqual([
-      'Emergency', 'ENT', 'Eye', 'Neuro', 'Cardio', 'Ortho', 'Gyno', 'Radio',
+      'Ophthalmology', 'Gynaecology', 'Ear, Nose & Throat', 'Emergency',
+      'Neurology', 'Cardiology', 'Radiology', 'Orthopaedics',
     ]);
   });
 
@@ -156,7 +157,7 @@ describe('choosing a start point', () => {
     expect(route.crossFloor).toBe(true);
     expect(route.segments.map((s) => s.floor)).toEqual([1, 0]);
     expect(route.instructions.some((i) => i.turn === 'stair-down')).toBe(true);
-    expect(route.instructions[0]!.text).toContain('Radio');
+    expect(route.instructions[0]!.text).toContain('Orthopaedics');
   });
 
   it('is shorter between two rooms on one floor than via the entrance', () => {

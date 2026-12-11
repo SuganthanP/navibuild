@@ -95,7 +95,7 @@ export function FloorSvg({
                 }
                 className="pointer-events-none select-none"
               >
-                {room.label}
+                {room.shortLabel ?? room.label}
               </text>
             </g>
           ))}

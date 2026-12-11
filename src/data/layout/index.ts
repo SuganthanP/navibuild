@@ -42,31 +42,46 @@ interface RawRoom {
  */
 export const ROOM_LABELS: Record<string, string> = {
   // Ground floor, west to east.
-  r_g_01: 'Emergency',
-  r_g_02: 'ENT',
-  r_g_03: 'Eye',
-  r_g_04: 'Neuro',
+  r_g_01: 'Ophthalmology',
+  r_g_02: 'Gynaecology',
+  r_g_03: 'Ear, Nose & Throat',
+  r_g_04: 'Emergency',
   // First floor, west to east.
-  r_f_01: 'Cardio',
-  r_f_02: 'Ortho',
-  r_f_03: 'Gyno',
-  r_f_04: 'Radio',
+  r_f_01: 'Neurology',
+  r_f_02: 'Cardiology',
+  r_f_03: 'Radiology',
+  r_f_04: 'Orthopaedics',
   // Circulation.
   r_g_05: 'Main Concourse',
   r_f_05: 'First Floor Concourse',
   r_g_06: 'Staircase',
 };
 
+/**
+ * Short forms for the map, where a full department name is wider than the
+ * room it names. Everywhere else — tiles, directions, appointment cards —
+ * uses the full name.
+ */
+const ROOM_SHORT_LABELS: Record<string, string> = {
+  r_g_01: 'Eye',
+  r_g_02: 'Gynae',
+  r_g_03: 'ENT',
+  r_f_01: 'Neuro',
+  r_f_02: 'Cardio',
+  r_f_03: 'Radio',
+  r_f_04: 'Ortho',
+};
+
 /** Search terms beyond the printed name, so visitors find a room by its trade. */
 const ROOM_SYNONYMS: Record<string, string[]> = {
-  r_g_01: ['casualty', 'accident', 'urgent', 'a&e'],
-  r_g_02: ['ear nose throat', 'ear', 'nose', 'throat', 'otolaryngology'],
-  r_g_03: ['eye', 'ophthalmology', 'optical', 'vision'],
-  r_g_04: ['neurology', 'neurological', 'brain', 'nerve'],
-  r_f_01: ['cardiology', 'heart', 'cardiac', 'ecg'],
-  r_f_02: ['orthopaedics', 'orthopedics', 'bone', 'fracture', 'joint'],
-  r_f_03: ['gynaecology', 'gynecology', 'obstetrics', 'maternity', "women's health"],
-  r_f_04: ['radiology', 'x-ray', 'xray', 'scan', 'imaging', 'ultrasound'],
+  r_g_01: ['eye', 'optical', 'vision', 'sight', 'optometry'],
+  r_g_02: ['gynaecology', 'gynecology', 'gyno', 'obstetrics', 'maternity', "women's health"],
+  r_g_03: ['ent', 'ear', 'nose', 'throat', 'otolaryngology', 'hearing'],
+  r_g_04: ['casualty', 'accident', 'urgent', 'a&e', 'trauma'],
+  r_f_01: ['neurology', 'neuro', 'brain', 'nerve', 'seizure'],
+  r_f_02: ['cardiology', 'cardio', 'heart', 'cardiac', 'ecg'],
+  r_f_03: ['radiology', 'radio', 'x-ray', 'xray', 'scan', 'imaging', 'ultrasound'],
+  r_f_04: ['orthopaedics', 'orthopedics', 'ortho', 'bone', 'fracture', 'joint'],
 };
 
 const asPoint = (p: number[]): Point => [p[0] as number, p[1] as number];
@@ -84,6 +99,8 @@ function toRoom(raw: RawRoom): Room {
   if (raw.kind === 'department') room.departmentId = raw.id;
   const synonyms = ROOM_SYNONYMS[raw.id];
   if (synonyms !== undefined) room.synonyms = synonyms;
+  const short = ROOM_SHORT_LABELS[raw.id];
+  if (short !== undefined) room.shortLabel = short;
   return room;
 }
 

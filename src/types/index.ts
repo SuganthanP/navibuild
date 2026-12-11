@@ -50,6 +50,11 @@ export interface Room {
   centroid: Point;
   /** Human-facing name. Populated at the labelling gate, not by the extractor. */
   label: string;
+  /**
+   * Shorter form for map pills, where the full name will not fit inside a
+   * room. Falls back to `label` when absent.
+   */
+  shortLabel?: string;
   kind: RoomKind;
   /** FK into `departments.ts` when kind === 'department'. */
   departmentId?: string;

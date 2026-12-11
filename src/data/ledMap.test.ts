@@ -14,7 +14,7 @@ describe('LED mapping', () => {
     expect(blocks).toEqual(['1', '2', '3', '4', '5', '6', '7', '8']);
   });
 
-  it('follows the strip, which runs Neuro to Radio along the walking path', () => {
+  it('keeps each block with its board, whatever the department is called', () => {
     const order = ['r_g_04', 'r_g_03', 'r_g_02', 'r_g_01', 'r_f_01', 'r_f_02', 'r_f_03', 'r_f_04'];
     order.forEach((roomId, index) => {
       expect(commandForRoom(roomId)).toBe(String(index + 1));
