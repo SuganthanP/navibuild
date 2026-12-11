@@ -93,6 +93,15 @@ describe('routing', () => {
     expect(findRoute('r_x_99')).toBeNull();
   });
 
+  it('treats the exit as the entrance rather than a trip out and back', () => {
+    // Both name the same spot, so from the kiosk there is nothing to walk.
+    const route = findRoute('r_g_exit')!;
+    expect(route.distance).toBe(0);
+    expect(route.instructions).toHaveLength(0);
+    // From upstairs it is a real journey.
+    expect(findRoute('r_g_exit', 'n_f_door_01')!.distance).toBeGreaterThan(0);
+  });
+
   it('never emits an instruction with no text', () => {
     for (const room of DESTINATIONS) {
       for (const instruction of findRoute(room.id)!.instructions) {
@@ -104,6 +113,7 @@ describe('routing', () => {
   it('never tells the visitor to turn at the place they are standing', () => {
     for (const room of DESTINATIONS) {
       const route = findRoute(room.id)!;
+      if (route.instructions.length === 0) continue; // already standing there
       const start = route.instructions[0]!.text;
       for (const instruction of route.instructions.slice(1)) {
         if (!instruction.turn.startsWith('s') && instruction.turn !== 'arrive') {
@@ -133,8 +143,9 @@ describe('choosing a start point', () => {
   it('offers only places with a name on them', () => {
     const options = startOptions();
     expect(options.some((o) => o.kind === 'entrance')).toBe(true);
-    // Eight departments, plus reception and the exit.
-    expect(options.filter((o) => o.kind === 'room')).toHaveLength(10);
+    // Eight departments plus reception. The exit shares the entrance's node,
+    // so it is already offered as "Main Entrance" rather than twice.
+    expect(options.filter((o) => o.kind === 'room')).toHaveLength(9);
     expect(options.filter((o) => o.kind === 'stair')).toHaveLength(2);
     // No corridor junctions: "spine node 3" means nothing to a visitor.
     expect(options.every((o) => o.label.trim().length > 0)).toBe(true);

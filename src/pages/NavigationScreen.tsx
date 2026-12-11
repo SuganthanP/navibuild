@@ -14,7 +14,7 @@ import { DOCTORS } from '@/data/departments';
 import { findRoute, startLabel, START_NODE } from '@/services/navigationService';
 import { StartPicker } from '@/components/StartPicker';
 import { ModelLinkDot } from '@/components/ModelLinkButton';
-import { FLOORS, formatDistance } from '@/config';
+import { FLOORS, formatDistance, formatWalkingTime } from '@/config';
 
 /**
  * Map beside the written directions.
@@ -68,6 +68,29 @@ export function NavigationScreen() {
     activeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [step]);
 
+  if (route !== null && room !== undefined && route.instructions.length === 0) {
+    return (
+      <ScreenFrame title={room.label} subtitle="You are already here">
+        <div className="grid h-full place-items-center text-center">
+          <div>
+            <MapPin size={72} className="mx-auto text-teal-700" aria-hidden />
+            <p className="mt-6 text-k-xl font-bold text-navy-900">
+              {room.label} is right where you are standing.
+            </p>
+            <TouchButton
+              variant="primary"
+              size="lg"
+              className="mt-8"
+              onClick={() => dispatch({ type: 'reset' })}
+            >
+              Return to Home
+            </TouchButton>
+          </div>
+        </div>
+      </ScreenFrame>
+    );
+  }
+
   if (route === null || room === undefined) {
     return (
       <ScreenFrame title="Directions">
@@ -86,7 +109,7 @@ export function NavigationScreen() {
       subtitle={[
         FLOORS[room.floor].name,
         doctor?.name,
-        `${formatDistance(route.distance)} walk`,
+        `${formatDistance(route.distance)} · ${formatWalkingTime(route.distance)}`,
         appointmentId ?? undefined,
       ]
         .filter(Boolean)

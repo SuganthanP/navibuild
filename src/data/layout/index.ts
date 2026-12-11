@@ -97,7 +97,7 @@ function landmarkRooms(floor: FloorId): Room[] {
       centroid: landmark.at,
       label: landmark.label,
       kind: landmark.kind,
-      doorNode: `n_${floor === 0 ? 'g' : 'f'}_door_${landmark.id}`,
+      doorNode: landmark.nodeId ?? `n_${floor === 0 ? 'g' : 'f'}_door_${landmark.id}`,
     };
     if (landmark.synonyms !== undefined) room.synonyms = landmark.synonyms;
     return room;
@@ -125,8 +125,12 @@ export const DOORS: Record<string, Point> = {
       .filter((r) => r.door !== null)
       .map((r) => [r.id, asPoint(r.door as number[])]),
   ),
-  // A landmark is reached at the spot itself; there is no doorway.
-  ...Object.fromEntries(LANDMARKS.map((landmark) => [landmark.id, landmark.at])),
+  // A landmark is reached at the spot itself; there is no doorway. Those
+  // that borrow an existing node are left out, or the graph would build a
+  // second node on top of the one they point at.
+  ...Object.fromEntries(
+    LANDMARKS.filter((l) => l.nodeId === undefined).map((l) => [l.id, l.at]),
+  ),
 };
 
 export const STAIRS: Record<FloorId, StairRun[]> = {

@@ -21,6 +21,13 @@ export interface Landmark {
   kind: RoomKind;
   /** Half-width of the marker drawn on the map, in model mm. */
   extent: number;
+  /**
+   * Reuse an existing graph node instead of creating one. The exit is the
+   * entrance seen from the inside — giving it a node of its own made the
+   * router walk out to the concourse and back to reach a point it was
+   * already standing on.
+   */
+  nodeId?: string;
   synonyms?: string[];
 }
 
@@ -43,6 +50,7 @@ export const LANDMARKS: Landmark[] = [
     at: [0, -118],
     kind: 'emergency',
     extent: 18,
+    nodeId: 'n_entrance',
     synonyms: ['way out', 'emergency exit', 'leave', 'outside'],
   },
 ];

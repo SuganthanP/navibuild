@@ -7,7 +7,7 @@ import { useKiosk } from '@/kiosk/KioskProvider';
 import { appointmentById, doctorById } from '@/data/departments';
 import { roomById } from '@/data/layout';
 import { findRoute } from '@/services/navigationService';
-import { FLOORS, formatDistance } from '@/config';
+import { FLOORS, formatDistance, formatWalkingTime } from '@/config';
 
 /**
  * Appointment IDs all read NAV####, so the prefix is printed rather than
@@ -100,9 +100,9 @@ export function AppointmentScreen() {
                 <Row icon={<MapPin size={30} aria-hidden />} label="Walking distance">
                   {route === null
                     ? 'Route unavailable'
-                    : `${formatDistance(route.distance)} · ${route.instructions.length} steps${
-                        route.crossFloor ? ' · via the staircase' : ''
-                      }`}
+                    : `${formatDistance(route.distance)} · ${formatWalkingTime(
+                        route.distance,
+                      )}${route.crossFloor ? ' · via the staircase' : ''}`}
                 </Row>
               </dl>
 

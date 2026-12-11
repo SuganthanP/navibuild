@@ -3,13 +3,19 @@ import type { FloorId, FloorMeta } from '@/types';
 /**
  * Model-to-world scale.
  *
- * The CAD is dimensioned in millimetres and you are treating the model as
- * 1:1, so a millimetre in the STEP file is a millimetre in the building.
- * Every distance shown to a visitor passes through `formatDistance`, so
- * reskinning the prototype to, say, 1:100 is a one-line change here —
- * no routing or UI code touches raw numbers.
+ * The CAD is dimensioned in millimetres at the size of the physical MDF
+ * model, so every distance is multiplied by this to get the real building.
+ *
+ * 1:50 is not arbitrary — it is the only scale at which the model's own
+ * proportions describe a real hospital. It puts the storey height at 4.15 m,
+ * the consulting rooms at 4.8 x 7.2 m, the concourse 5 m wide and the wing
+ * 23 x 13 m. At 1:30 the ceilings would be 2.5 m, too low for a hospital
+ * corridor; at 1:75 they would be 6.2 m.
+ *
+ * Nothing else reads raw coordinates, so changing this number rescales every
+ * distance and every spoken instruction in the kiosk.
  */
-export const MODEL_SCALE = 1;
+export const MODEL_SCALE = 50;
 
 /** Storey height in model mm, measured from the CAD (slab tops z=0 and z=83). */
 export const STOREY_HEIGHT = 83;
@@ -41,15 +47,32 @@ export const TURN_THRESHOLDS = {
 } as const;
 
 /**
- * Render a model distance for a visitor. Below one metre the answer is
- * given in centimetres, which is what 1:1 on a 500 mm model produces;
- * above that, metres to one decimal.
+ * Render a model distance as a real-world one.
+ *
+ * Rounded the way a person gives directions — to the nearest metre once it
+ * is far enough that a half-metre makes no difference, and never to a
+ * precision the routing graph does not actually have.
  */
 export function formatDistance(modelMm: number): string {
-  const mm = modelMm * MODEL_SCALE;
-  if (mm < 1000) return `${Math.round(mm / 10)} cm`;
-  const m = mm / 1000;
-  return `${m < 10 ? m.toFixed(1) : Math.round(m)} m`;
+  const metres = (modelMm * MODEL_SCALE) / 1000;
+  if (metres < 1) return `${Math.round(metres * 10) / 10} m`;
+  if (metres < 10) return `${Math.round(metres * 2) / 2} m`;
+  return `${Math.round(metres)} m`;
+}
+
+/** Comfortable indoor walking pace, in metres per second. */
+const WALKING_SPEED = 1.2;
+
+/**
+ * Rough time on foot. Useful on a map of a real building and meaningless on
+ * a 500 mm model, which is the point of having a scale at all.
+ */
+export function formatWalkingTime(modelMm: number): string {
+  const metres = (modelMm * MODEL_SCALE) / 1000;
+  const seconds = metres / WALKING_SPEED;
+  if (seconds < 45) return 'under a minute';
+  const minutes = Math.round(seconds / 60);
+  return `about ${minutes} min`;
 }
 
 /**

@@ -37,10 +37,17 @@ off mid-sentence.
 
 ## Units and scale
 
-All geometry is in **model millimetres**, straight from the STEP file. The model
-is treated as 1:1, so distances shown to visitors are real distances. If that
-ever changes, `MODEL_SCALE` in `src/config.ts` is the only place to edit —
-nothing else reads raw coordinates.
+All geometry is in **model millimetres**, straight from the STEP file, and
+`MODEL_SCALE` in `src/config.ts` turns those into real-world distances.
+
+It is set to **1:50**, which is the only scale at which the model's own
+proportions describe a hospital: 4.15 m floor to floor, consulting rooms
+4.8 x 7.2 m, a 5 m concourse and a 23 x 13 m wing. At 1:30 the ceilings would
+be 2.5 m; at 1:75, 6.2 m. The longest route in the building comes to 32 m,
+walked in under a minute.
+
+Change that one number and every distance and instruction in the kiosk
+rescales — nothing else reads raw coordinates.
 
 ## The physical model
 

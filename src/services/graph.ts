@@ -56,7 +56,14 @@ function buildFloor(floor: FloorId, nodes: Record<string, GraphNode>, edges: Gra
       roomId: room.id,
       landmark: room.label,
     };
-    attachments.push({ x: door[0], landmark: room.label });
+    // Only rooms name the junction they open onto. Landmarks can share a
+    // spot with something that already has a better name — the exit stands
+    // in the entrance — and naming the junction after them produces
+    // instructions like "turn left at Main Exit" while standing in the
+    // entrance. They still get a door node and a stub onto the spine.
+    attachments.push(
+      room.kind === 'department' ? { x: door[0], landmark: room.label } : { x: door[0] },
+    );
   }
 
   // The ground floor is open to the south; that gap is the way in.

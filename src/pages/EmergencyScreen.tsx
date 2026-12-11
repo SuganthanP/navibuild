@@ -85,7 +85,9 @@ export function EmergencyScreen() {
 
 function distanceOf(room: Room): string {
   const route = findRoute(room.id);
-  return route === null ? '' : `${formatDistance(route.distance)} from here`;
+  if (route === null) return '';
+  if (route.distance === 0) return 'You are here';
+  return `${formatDistance(route.distance)} from here`;
 }
 
 function Choice({
