@@ -1,23 +1,25 @@
 /**
- * Which LED section on the physical model belongs to which room.
+ * Which LED block on the physical model belongs to which room.
  *
- * The strip is wired as six department blocks of six LEDs, and the firmware
- * takes a single character: '1' to '6' lights a block, '0' clears. Block
- * numbers follow the boards west to east: ground floor first, then the floor
- * above. Gyno and Radio are deliberately absent — no block is wired for them
- * yet, so the kiosk routes there normally and simply lights nothing.
+ * The strip is laid along the walking path rather than in room-number order,
+ * so block numbers follow the run of the strip itself: Neuro, Eye, ENT,
+ * Emergency across the ground floor, then Cardio, Ortho, Gyno, Radio above.
+ * Each room owns twelve consecutive LEDs — block 1 is 0-11, block 2 is 12-23,
+ * and so on to block 8 at 84-95.
  *
- * This is the only place the wiring is described. Re-wire the model and this
- * table is the edit; nothing else in the app knows about LEDs.
+ * The firmware takes a single character: '1' to '8' lights a block, '0'
+ * clears. This table is the only place the wiring is described — re-route the
+ * strip and this is the edit.
  */
 export const ROOM_COMMANDS: Record<string, string> = {
-  r_g_01: '1', // Emergency
-  r_g_02: '2', // ENT
-  r_g_03: '3', // Eye
-  r_g_04: '4', // Neuro
-  r_f_01: '5', // Cardio
-  r_f_02: '6', // Ortho
-  // Gyno (r_f_03) and Radio (r_f_04) have no block wired yet.
+  r_g_04: '1', // Neuro      LEDs  0-11
+  r_g_03: '2', // Eye        LEDs 12-23
+  r_g_02: '3', // ENT        LEDs 24-35
+  r_g_01: '4', // Emergency  LEDs 36-47
+  r_f_01: '5', // Cardio     LEDs 48-59
+  r_f_02: '6', // Ortho      LEDs 60-71
+  r_f_03: '7', // Gyno       LEDs 72-83
+  r_f_04: '8', // Radio      LEDs 84-95
 };
 
 /** Clears every block. */

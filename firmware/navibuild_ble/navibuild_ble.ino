@@ -9,8 +9,8 @@
  * no matter how it is paired. The command set, colours, brightness and
  * auto-timeout below are unchanged — only the transport is different.
  *
- * Protocol (same as before, one ASCII character per command):
- *   '1'..'6'  light that department's block of six LEDs
+ * Protocol — one ASCII character per command:
+ *   '1'..'8'  light that department's block of twelve LEDs
  *   '0'       clear every LED
  *   'C'/'c'   clear every LED
  * The kiosk appends a newline, which is ignored.
@@ -30,10 +30,21 @@
 #include <Adafruit_NeoPixel.h>
 
 // ── Hardware configuration ─────────────────────────────────────────────
+//
+// The strip is laid along the walking path, not in room-number order, so the
+// blocks run in the order a visitor would pass them:
+//
+//   block 1  Neuro        LEDs  0-11     block 5  Cardio   LEDs 48-59
+//   block 2  Eye          LEDs 12-23     block 6  Ortho    LEDs 60-71
+//   block 3  ENT          LEDs 24-35     block 7  Gyno     LEDs 72-83
+//   block 4  Emergency    LEDs 36-47     block 8  Radio    LEDs 84-95
+//
+// Power: only one block of twelve is ever lit, so draw stays near 0.7 A at
+// this brightness even though the strip itself is 96 LEDs long.
 #define LED_PIN        2    // D2 on ESP32 (GPIO 2)
-#define TOTAL_LEDS     48   // LEDs on the physical strip
-#define NUM_DEPTS      6    // Department blocks
-#define LEDS_PER_DEPT  6    // LEDs per department title board
+#define TOTAL_LEDS     96   // LEDs on the physical strip
+#define NUM_DEPTS      8    // Department blocks
+#define LEDS_PER_DEPT  12   // LEDs per department title board
 
 // ── Nordic UART Service ────────────────────────────────────────────────
 // A de-facto standard for "serial over BLE". The kiosk looks for exactly
@@ -75,9 +86,7 @@ void notify(const String &message) {
   Serial.println(message);
 }
 
-// Light the six LEDs belonging to one department.
-//   Dept 1: 0-5    Dept 2: 6-11   Dept 3: 12-17
-//   Dept 4: 18-23  Dept 5: 24-29  Dept 6: 30-35
+// Light the twelve LEDs belonging to one department.
 void highlightDepartment(int dept) {
   strip.clear();
 
@@ -87,12 +96,14 @@ void highlightDepartment(int dept) {
 
   uint32_t deptColor;
   switch (dept) {
-    case 1: deptColor = strip.Color(0, 255, 0);   break; // Green
-    case 2: deptColor = strip.Color(0, 150, 255); break; // Cyan/Blue
-    case 3: deptColor = strip.Color(255, 180, 0); break; // Yellow/Amber
-    case 4: deptColor = strip.Color(255, 0, 150); break; // Magenta
-    case 5: deptColor = strip.Color(0, 255, 150); break; // Mint
-    case 6: deptColor = strip.Color(255, 50, 0);  break; // Red-Orange
+    case 1: deptColor = strip.Color(150, 0, 255); break; // Neuro      violet
+    case 2: deptColor = strip.Color(0, 200, 255); break; // Eye        cyan
+    case 3: deptColor = strip.Color(255, 180, 0); break; // ENT        amber
+    case 4: deptColor = strip.Color(255, 0, 0);   break; // Emergency  red
+    case 5: deptColor = strip.Color(255, 0, 120); break; // Cardio     pink
+    case 6: deptColor = strip.Color(0, 255, 90);  break; // Ortho      green
+    case 7: deptColor = strip.Color(255, 90, 160); break; // Gyno      rose
+    case 8: deptColor = strip.Color(0, 90, 255);  break; // Radio      blue
     default: deptColor = strip.Color(255, 255, 255); break;
   }
 

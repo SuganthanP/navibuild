@@ -78,9 +78,14 @@ alternative is adding the origin to
 open the device chooser from a real user gesture, so this cannot happen
 automatically on load; it is a once-per-session action for staff.
 
-The wiring lives in `src/data/ledMap.ts` — room id to command character.
-Rooms 7 and 8 are deliberately unmapped: the strip has six department blocks,
-so those two route normally and light nothing.
+The wiring lives in `src/data/ledMap.ts` — room id to command character. The
+strip is laid along the walking path rather than in room-number order, so the
+blocks run Neuro, Eye, ENT, Emergency across the ground floor, then Cardio,
+Ortho, Gyno, Radio above. Each room owns twelve consecutive LEDs: block 1 is
+0-11, block 8 is 84-95, 96 in total.
+
+Only one block is lit at a time, so the draw stays near 0.7 A at the
+firmware's brightness even on a 96-LED strip.
 
 Browser support: Chrome on Android, Windows, macOS and Linux. Safari and
 Firefox have no Web Bluetooth, and the kiosk shows "Model link needs Chrome"
